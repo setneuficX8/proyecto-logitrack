@@ -1,0 +1,3 @@
+# Archivos locales de variables de entorno
+.env*.local
+.env

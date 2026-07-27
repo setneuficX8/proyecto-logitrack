@@ -1,0 +1,202 @@
+semilla: 42
+rango_fechas:
+  fecha_inicio: "2021-01-01"
+  fecha_fin: "2025-12-31"
+
+volumenes:
+  ope_conductores: 500
+  cli_remitentes: 200
+  geo_zonas: 300
+  tms_envios: 2000000
+  gps_rutas: 100000
+  cal_destinatarios: 300000
+  dir_novedades: 150000
+
+formato_salida:
+  - csv
+  - parquet
+
+rutas_salida:
+  csv: "./datos_salida/csv"
+  parquet: "./datos_salida/parquet"
+
+calidad:
+  porcentaje_nulos: 0.05
+
+diccionarios_opciones:
+  nombres_operadores:
+    - Andres
+    - Juan
+    - Maria
+    - Carlos
+    - Laura
+    - Diego
+    - Valentina
+    - Santiago
+    - Camila
+    - Sebastian
+    - Isabella
+    - Daniel
+    - Sofia
+    - Mateo
+    - Gabriela
+    - David
+    - Daniela
+    - Felipe
+    - Juliana
+    - Alejandro
+    - Paula
+    - Nicolas
+    - Natalia
+    - Ricardo
+    - Andrea
+    - Jorge
+    - Mariana
+    - Mauricio
+    - Paola
+    - Esteban
+    - Monica
+    - Sergio
+    - Adriana
+    - Cristian
+    - Catalina
+    - Oscar
+    - Melissa
+    - Ivan
+    - Diana
+    - Fernando
+    - Sara
+    - Rodrigo
+    - Vanessa
+    - Hector
+    - Viviana
+    - Javier
+    - Lucia
+    - Eduardo
+    - Alejandra
+    - Luis
+
+  apellidos_operadores:
+    - Garcia
+    - Rodriguez
+    - Martinez
+    - Lopez
+    - Gonzalez
+    - Perez
+    - Hernandez
+    - Sanchez
+    - Ramirez
+    - Torres
+    - Flores
+    - Rivera
+    - Gomez
+    - Diaz
+    - Morales
+    - Vargas
+    - Castillo
+    - Jimenez
+    - Reyes
+    - Moreno
+    - Ramos
+    - Cruz
+    - Ortiz
+    - Gutierrez
+    - Chavez
+    - Ruiz
+    - Mendez
+    - Aguilar
+    - Medina
+    - Suarez
+    - Herrera
+    - Cardona
+    - Ospina
+    - Parra
+    - Salazar
+    - Molina
+    - Acosta
+    - Vega
+    - Rojas
+    - Montoya
+    - Correa
+    - Quintero
+    - Arias
+    - Cano
+    - Lozano
+    - Mejia
+    - Duque
+    - Velez
+    - Zapata
+    - Rincon
+
+  razones_sociales_clientes:
+    # E-commerce
+    - "La Tecnologica"
+    - "MercaClick S.A.S"
+    - "NovaShop"
+    - "Entrega Ya Digital"
+    # Retailers con canal digital
+    - "Almacenes MegaHogar"
+    - "Supermercados FrescaMart"
+    - "TiendaMax Retail S.A"
+    - "GranFormato Digital"
+    # Laboratorios farmacéuticos
+    - "Laboratorios Bionova"
+    - "FarmaCol S.A.S"
+    - "Biomedic"
+    - "Laboratorios VitaSalud"
+    # Telecomunicaciones
+    - "ConectaRed S.A.S"
+    - "TeleCol"
+  ciudades:
+  - Bogota
+  - Cali
+  - Barranquilla
+  - Medellin
+  - Bucaramanga
+  - Pereira
+  - Manizales
+  - Cartagena
+  - Santa Marta
+  - Cúcuta
+
+  barrios:
+    # Bogotá
+    - Chapinero
+    - Usaquén
+    - Suba
+    # Cali
+    - El Caney
+    - Valle del Lili
+    - Ciudad Jardín
+    # Barranquilla
+    - El Prado
+    - Riomar
+    - Alto Prado
+    # Medellín
+    - Laureles
+    - Palmas
+    - El Poblado
+    # Bucaramanga
+    - Cabecera del Llano
+    - La Ciudadela
+    - García Rovira
+    # Pereira
+    - Álamos
+    - Cuba
+    - Pinares
+    # Manizales
+    - Milán
+    - El Cable
+    - Chipre
+    # Cartagena
+    - Bocagrande
+    - Manga
+    - Pie de la Popa
+    # Santa Marta
+    - El Rodadero
+    - Bello Horizonte
+    - La Castellana
+    # Cúcuta
+    - Atalaya
+    - La Playa
+    - Quinta Oriental
