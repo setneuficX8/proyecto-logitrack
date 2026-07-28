@@ -31,7 +31,22 @@ Aquí se documentan las diferentes fases del desarrollo del proyecto.
 - Optimización del script `generate_dummies.py` para mejorar el rendimiento y reducir el tiempo de ejecución.
 - Ajuste de los diccionarios contextuales de opciones para incluir más variedad de datos.
 
-## **FASE 2:**
+## **FASE 2: Montaje de IaC (Infraestructura como Código)**
+> *Fecha de realización:* 28 de Julio de 2026
+> *Autor:* Carlos Andres Cifuentes Montaño
+
+* **Aprovisionamiento con Terraform:**
+  * Creación del Grupo de Recursos en Azure (`rg-logitrack-dev`).
+  * Creación de Azure Key Vault (`kv-logitrack-dev-01`) para la gestión segura y centralizada de secretos.
+  * Creación del Workspace dedicado en Microsoft Fabric (`LogiTrack_Workspace_DEV`) vinculado a la capacidad.
+  * Creación del Lakehouse objetivo (`lh_logitrack_dev`) en Microsoft Fabric para la Arquitectura Medallion.
+* **Cumplimiento de Estándares IaC:**
+  * Implementación de parametrización mediante `variables.tf` y `terraform.tfvars.example`.
+  * Declaración de salidas de infraestructura en `outputs.tf` (Workspace ID, Lakehouse ID, Key Vault URI).
+  * Garantía de cero credenciales quemadas en código mediante integración con Azure CLI.
+* **Documentación y Evidencias:**
+  * Creación del `infra/README.md` con las instrucciones de despliegue y el inventario detallado de recursos.
+  * Captura de evidencia del `terraform apply` exitoso guardada en `docs/evidencias_fase2/evidencia_aplicacion_recursos.png`.
 
 ## **FASE 3:**
 

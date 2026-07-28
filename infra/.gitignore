@@ -1,0 +1,14 @@
+# Archivos de estado local de Terraform
+*.tfstate
+*.tfstate.*
+*.tfstate.backup
+
+# Archivo de variables con datos sensibles
+terraform.tfvars
+*.auto.tfvars
+
+# Carpetas de inicialización y binarios
+.terraform/
+
+# Opcional: ignorar archivos de log
+*.log

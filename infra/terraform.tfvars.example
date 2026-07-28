@@ -1,0 +1,14 @@
+# Entorno de despliegue
+environment = "dev"
+
+# Región para servicios de soporte Azure
+location = "eastus2"
+
+# Prefijo para nomenclatura de recursos
+prefix = "logitrack"
+
+# Nombre del Workspace en Fabric
+fabric_workspace_display_name = "LogiTrack_Workspace"
+
+# ID de la Capacidad de Fabric (Dejar vacío si se usa suscripción Trial activa)
+fabric_capacity_id = ""
