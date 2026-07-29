@@ -48,7 +48,38 @@ Aquí se documentan las diferentes fases del desarrollo del proyecto.
   * Creación del `infra/README.md` con las instrucciones de despliegue y el inventario detallado de recursos.
   * Captura de evidencia del `terraform apply` exitoso guardada en `docs/evidencias_fase2/evidencia_aplicacion_recursos.png`.
 
-## **FASE 3:**
+## **FASE 3: ARQUITECTURA MEDALLÓN**
+> *Fecha de realización:* 29 de Julio de 2026  
+> *Autor:* Carlos Andres Cifuentes Montaño
+
+### **Added**
+- **Capa Bronze (`pipelines/01_bronze.ipynb`)**:
+  - Ingesta de las 7 tablas transaccionales de origen desde accesos directos (*Shortcuts*) OneLake (`Files/dbo/`) en el Lakehouse `lh_logitrack_dev` de Microsoft Fabric.
+  - Inyección obligatoria de metadatos de auditoría en cada registro: `ingestion_timestamp`, `source_system` (`FABRIC_ONELAKE_SHORTCUT`) y `batch_id` (UUID único).
+  - Estrategia de particionamiento por fecha de ingesta (`ingestion_year`, `ingestion_month`, `ingestion_day`) para optimizar tablas masivas (`tms_envios`, `gps_rutas`, `cal_destinatarios`).
+  - Registro automatizado de logs de ejecución y métricas de filas procesadas en la tabla Delta `bronze_ingestion_logs`.
+
+- **Capa Silver (`pipelines/02_silver.ipynb`)**:
+  - Deduplicación exacta de llaves primarias en las 7 entidades de origen.
+  - Protección de datos sensibles (PII): Aplicación de enmascaramiento mediante algoritmo SHA-256 sobre `num_doc_hash` y enmascaramiento parcial de nombres de conductores (`nomb_cond_masked`, `apell_cond_masked`).
+  - Creación e ingesta automatizada a la tabla centralizada de errores `tb_errores_pipeline` para aislar registros anómalos (inconsistencias temporales donde $fec\_entrega\_real < fec\_recepcion$ y montos negativos en `peso_kg` o `vr_declarado`).
+  - Estandarización y limpieza de campos operacionales en `silver_cal_destinatarios`, `silver_cli_remitentes`, `silver_geo_zonas`, `silver_gps_rutas` y `silver_dir_novedades`.
+
+- **Capa Gold (`pipelines/03_gold.ipynb`)**:
+  - Modelado analítico en estrella optimizado en formato Delta Lake: tablas de dimensiones (`dim_conductores`, `dim_remitentes`, `dim_zonas`) y tablas de hechos (`fact_envios`, `fact_desempeno_conductor`, `fact_alertas_zona`, `kpi_ejecutivos_logitrack`).
+  - Cálculo de métricas operacionales de envíos: tiempo real de entrega en horas, indicador binario de cumplimiento de SLA y clasificación de retrasos (*A tiempo*, *Retraso leve*, *Retraso moderado*, *Retraso crítico*, *No entregado*).
+  - Algoritmo para el **Score Multidimensional de Conductor** acotado entre `[0.00, 1.00]` evaluando tasa de éxito (35%), adherencia a ruta (20%), velocidad promedio (20%), eficiencia en intentos (15%) y calificación de destinatario (10%).
+  - Motor de alertas operacionales de zona cuando la tasa de fallos diaria supere en más de un 25% el promedio histórico acumulado de la zona.
+  - Tabla consolidada `kpi_ejecutivos_logitrack` reflejando la métrica real del negocio (~14.28% de tasa de fallo operacional).
+
+- **Estructura Modular del Paquete (`pipelines/`)**:
+  - Creación de `pipelines/__init__.py` y módulo de funciones auxiliares reutilizables `pipelines/utils.py`.
+
+- **Evidencias de Ejecución (`docs/evidencias_fase3/`)**:
+  - Adición de capturas de evidencias de ejecución exitosa en Fabric en cada una de las supcarpetas de las capas:
+    - `docs/evidencias_fase3/capa_bronze/`
+    - `docs/evidencias_fase3/capa_silver/`
+    - `docs/evidencias_fase3/capa_gold/`
 
 ## **FASE 4:**
 
