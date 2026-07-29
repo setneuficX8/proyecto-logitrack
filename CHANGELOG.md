@@ -81,6 +81,19 @@ Aquí se documentan las diferentes fases del desarrollo del proyecto.
     - `docs/evidencias_fase3/capa_silver/`
     - `docs/evidencias_fase3/capa_gold/`
 
-## **FASE 4:**
+## **FASE 4: ORQUESTACIÓN Y MONITOREO DEL PIPELINE**
+> *Fecha de realización:* 29 de Julio de 2026  
+> *Autor:* Carlos Andres Cifuentes Montaño
+
+### **Added**
+
+- **Orquestación con Microsoft Fabric**:
+ - Definición declarativa exportada en `/orchestration/fabric_pipeline_definition.json`.
+  - Flujo secuencial y dependencias explícitas (DAG) para la arquitectura Medallón: Bronze -> Silver -> Gold.
+  - Programación automática (*Schedule Trigger*) configurada diariamente a las **02:00 AM (UTC-5 / Colombia)**.
+  - Resiliencia técnica verificada en ejecución real con política de **3 reintentos automáticos (Retries)** ante fallos de capacidad.
+  - Mecanismo de control de fallos con límite de tiempo (*Timeouts*) y plantilla de alertas para correo electrónico.
+- **Documentación y Evidencias**:
+  - Capturas de lienzo DAG, programación diaria y ejecuciones exitosas en `/docs/evidencias_fase4/`.
 
 ## **FASE 5:**
